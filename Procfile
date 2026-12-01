@@ -1,0 +1,1 @@
+web: python scripts/prepare_data.py && python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn city_e.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --worker-class gthread --threads 4 --timeout 120 --access-logfile - --error-logfile -

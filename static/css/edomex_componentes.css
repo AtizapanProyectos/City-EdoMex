@@ -1,0 +1,1263 @@
+/* =====================================================================
+   COMPONENTES COMPLEMENTARIOS · PLATAFORMA ELECTORAL EDOMÉX
+   Gubernatura 2023 · Paleta institucional Navy (#0B192C) y Gold (#C5A059)
+   ===================================================================== */
+
+:root {
+    --color-pri-intenso: #FF0000;
+    --color-morena-guinda: #881337;
+    --color-pan-azul: #1D4ED8;
+    --color-prd-amarillo: #CA8A04;
+    --color-pvem-verde: #4D7C0F;
+    --color-pt-rojo: #B91C1C;
+    --color-mc-naranja: #EA580C;
+    --color-naem-turquesa: #0891B2;
+}
+
+.oculto-inicio,
+.input-file-oculto {
+    display: none;
+}
+
+.mapa-canvas-edomex {
+    width: 100%;
+    height: 100%;
+    background-color: #eceef0;
+}
+
+/* Eliminar el contorno negro de foco al hacer clic en polígonos SVG de Leaflet */
+.leaflet-container path:focus,
+path.leaflet-interactive:focus,
+.leaflet-interactive:focus,
+.leaflet-container svg:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* =====================================================================
+   PANTALLA DE ACCESO (AUTOCONTENIDA · PC, TABLET Y CELULAR)
+   ===================================================================== */
+html, body.auth-body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-sizing: border-box;
+}
+
+body.auth-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(197, 160, 89, 0.22), transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(11, 25, 44, 0.14), transparent 52%),
+        linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(11, 25, 44, 0.16);
+}
+
+.auth-header {
+    background: #0B192C;
+    color: #C5A059;
+    padding: 16px 24px;
+    border-bottom: 3px solid #C5A059;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.auth-content {
+    padding: 28px 30px 26px;
+}
+
+.auth-titulo {
+    margin: 0 0 4px 0;
+    font-size: 25px;
+    font-weight: 800;
+    color: #0B192C;
+    letter-spacing: -0.5px;
+}
+
+.auth-subtitulo {
+    margin: 0 0 22px 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.auth-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.auth-field {
+    margin-bottom: 16px;
+}
+
+.auth-field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0B192C;
+    margin-bottom: 6px;
+}
+
+.auth-input-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 11px;
+    background: #F8FAFC;
+    padding: 0 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-input-box:focus-within {
+    border-color: #C5A059;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+    background: #FFFFFF;
+}
+
+.auth-input-box svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px;
+    flex-shrink: 0;
+    color: #475569;
+    margin-right: 10px;
+}
+
+.auth-input-box input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0B192C;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 11px;
+    background: #0B192C;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.auth-btn:hover {
+    background: #1E293B;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748B;
+}
+
+@media (max-width: 480px) {
+    .auth-content {
+        padding: 22px 20px;
+    }
+
+    .auth-titulo {
+        font-size: 22px;
+    }
+}
+
+/* =====================================================================
+   SIDEBAR Y CONTROLES PRINCIPALES
+   ===================================================================== */
+.sidebar-acciones-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sidebar-acciones-row button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 10.5px;
+    border-radius: 9px;
+}
+
+/* =====================================================================
+   SELECTOR DE VISTA (DESGLOSADO / POR COALICIONES) Y NOTA DE COHERENCIA
+   ===================================================================== */
+.vista-switch-row {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.vista-switch-row.compacta {
+    margin-bottom: 0;
+    padding: 2px;
+    border-radius: 20px;
+}
+
+.btn-vista-modo {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vista-switch-row.compacta .btn-vista-modo {
+    border-radius: 18px;
+    padding: 6px 11px;
+    font-size: 10.5px;
+}
+
+.btn-vista-modo:hover {
+    color: var(--navy-deep);
+}
+
+.btn-vista-modo.activo {
+    background: var(--navy-deep);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(11, 25, 44, 0.18);
+}
+
+.nota-coherencia-box {
+    background: rgba(197, 160, 89, 0.12);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-left: 3px solid var(--gold-accent);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 10.5px;
+    line-height: 1.38;
+    color: var(--navy-deep);
+    margin-bottom: 8px;
+}
+
+.nota-coherencia-box strong {
+    font-weight: 800;
+}
+
+.btn-sidebar-sec {
+    background: #fff;
+    color: var(--navy-deep);
+    border: 1px solid var(--border-card);
+    font-weight: 700;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.btn-sidebar-sec:hover {
+    border-color: var(--gold-accent);
+    background: var(--gold-subtle);
+}
+
+.btn-encuestas-sidebar {
+    margin-top: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--navy-deep);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-encuestas-sidebar:hover {
+    background: var(--navy-hover);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.meta-box,
+.meta-pill-local {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-card);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 11px;
+    color: var(--navy-deep);
+    text-align: center;
+    margin-top: 8px;
+}
+
+.barra-progreso-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gold-accent);
+    border-radius: inherit;
+    transition: width 0.5s ease;
+}
+
+/* =====================================================================
+   BUSCADOR CON AUTOCOMPLETADO Y BOTONES DE CARGA EN LOS EXTREMOS
+   ===================================================================== */
+#buscador-contenedor {
+    z-index: 2600 !important;
+}
+
+.buscador-input-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 150px;
+    display: flex;
+    align-items: center;
+}
+
+.buscador-input-wrap input {
+    width: 100%;
+}
+
+.sugerencias-lista {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -6px;
+    right: -86px;
+    min-width: 280px;
+    max-height: 270px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    box-shadow: 0 18px 38px rgba(11, 25, 44, 0.25);
+    z-index: 3000 !important;
+}
+
+.sugerencia-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0B192C;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.sugerencia-item:hover,
+.sugerencia-item.activa {
+    background: #F1F5F9;
+}
+
+.sugerencia-item-tipo {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(197, 160, 89, 0.18);
+    color: #0B192C;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    flex-shrink: 0;
+}
+
+.sugerencia-vacia {
+    padding: 10px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    text-align: center;
+}
+
+/* Botones de carga separados hacia los extremos en PC para dejar libre el centro */
+@media (min-width: 1201px) {
+    #botones-globales-flotantes {
+        left: 56px !important;
+        right: 18px !important;
+        top: 18px !important;
+        transform: none !important;
+        width: auto !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        pointer-events: none;
+        z-index: 1200 !important;
+    }
+
+    #botones-globales-flotantes button {
+        pointer-events: auto;
+        box-shadow: 0 6px 18px rgba(11, 25, 44, 0.18);
+    }
+
+    #mapa-wrapper.modo-cuadrante #botones-globales-flotantes {
+        left: 50px !important;
+        right: 12px !important;
+        top: 66px !important;
+    }
+}
+
+#btn-volver-municipio {
+    background: var(--bg-canvas);
+    color: var(--navy-deep);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#btn-volver-municipio:hover {
+    background: var(--gold-subtle);
+    border-color: var(--gold-accent);
+}
+
+.btn-ver-detalles {
+    background: var(--gold-accent);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.btn-ver-detalles:hover {
+    filter: brightness(0.95);
+}
+
+.btn-hallazgos {
+    background: var(--navy-deep);
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btn-hallazgos:hover {
+    background: var(--navy-hover);
+}
+
+.header-acciones-grupo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* =====================================================================
+   LEYENDA DE INTENSIDAD DE VOTO (VISTA GRANDE Y VISTA PEQUEÑA)
+   ===================================================================== */
+#leyenda-mapa {
+    min-width: 230px;
+}
+
+#legend-toggle {
+    display: none;
+}
+
+.leyenda-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.leyenda-header-row h4 {
+    margin: 0 !important;
+}
+
+.btn-link-limpiar {
+    background: none;
+    border: none;
+    color: var(--navy-deep);
+    font-size: 10.5px;
+    font-weight: 800;
+    text-decoration: underline;
+    padding: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.intensidad-muy-alta { background: rgba(11, 25, 44, 0.95); }
+.intensidad-alta     { background: rgba(11, 25, 44, 0.75); }
+.intensidad-media    { background: rgba(11, 25, 44, 0.55); }
+.intensidad-baja     { background: rgba(11, 25, 44, 0.35); }
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa {
+    display: block !important;
+    bottom: 10px;
+    right: 10px;
+    min-width: 205px;
+    max-width: 235px;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    z-index: 1001;
+}
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa .leyenda-header-row {
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin-bottom: 6px;
+}
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa .leyenda-titulo-texto {
+    font-size: 9.5px;
+    white-space: nowrap;
+}
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa .btn-link-limpiar {
+    font-size: 9.5px;
+}
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa .leyenda-item {
+    font-size: 9.5px;
+    padding: 3px 5px;
+    margin-bottom: 3px;
+    gap: 6px;
+}
+
+#mapa-wrapper.modo-cuadrante #leyenda-mapa .color-box {
+    width: 14px;
+    height: 11px;
+    flex-shrink: 0;
+}
+
+/* =====================================================================
+   ESCUCHA SOCIAL (7 CANDIDATOS) + POP-UP CARRUSEL DESLIZABLE
+   ===================================================================== */
+.estado-vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-canvas);
+    border: 1px dashed var(--border-card);
+    border-radius: 12px;
+    min-height: 140px;
+}
+
+.escucha-contenido-wrap {
+    flex-direction: column;
+    height: 100%;
+    gap: 6px;
+}
+
+.escucha-principal-chart-wrap {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 220px;
+    width: 100%;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(11, 25, 44, 0.58);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    width: min(920px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 26px;
+    box-sizing: border-box;
+}
+
+.modal-carrusel-content {
+    width: min(980px, 96vw);
+}
+
+.btn-cerrar-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-card);
+    background: var(--bg-canvas);
+    color: var(--navy-deep);
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrusel-modal-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 410px;
+    margin-top: 12px;
+}
+
+.carrusel-viewport {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-canvas);
+    cursor: grab;
+    user-select: none;
+}
+
+.carrusel-viewport:active {
+    cursor: grabbing;
+}
+
+.carrusel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carrusel-slide {
+    min-width: 100%;
+    height: 100%;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.carrusel-slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.carrusel-slide-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy-deep);
+}
+
+.carrusel-slide-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--gold-subtle);
+    color: var(--navy-deep);
+    border: 1px solid var(--gold-accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.carrusel-canvas-box {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.btn-carrusel-nav {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-card);
+    background: #fff;
+    color: var(--navy-deep);
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-card);
+}
+
+.btn-carrusel-nav:hover {
+    background: var(--navy-deep);
+    color: #fff;
+}
+
+.carrusel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.carrusel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #cbd5e1;
+    padding: 0;
+}
+
+.carrusel-dot.activo {
+    background: var(--navy-deep);
+    transform: scale(1.25);
+}
+
+/* =====================================================================
+   PROMOVIDOS Y ENCUESTAS
+   ===================================================================== */
+.pill-contador {
+    background: var(--gold-subtle);
+    color: var(--navy-deep);
+    border: 1px solid var(--gold-accent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11px;
+}
+
+.btn-mini-accion {
+    background: var(--bg-canvas);
+    color: var(--navy-deep);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.btn-mini-peligro {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.drop-zone-excel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 18px;
+    border: 2px dashed var(--gold-accent);
+    border-radius: 12px;
+    background: var(--gold-subtle);
+    color: var(--navy-deep);
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+}
+
+.modal-acciones-barra {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.grid-captura-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.grid-captura-3col input,
+.grid-captura-3col select {
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-card);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: 1 / -1; }
+
+.form-botones-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.vista-historial-col {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grafica-modal {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.encuesta-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.total-encuesta-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.total-encuesta-valido {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.total-encuesta-invalido {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-editar-enc,
+.btn-eliminar-enc {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.btn-editar-enc {
+    background: #e2e8f0;
+    color: var(--navy-deep);
+}
+
+.btn-eliminar-enc {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.spinner-edomex {
+    width: 44px;
+    height: 44px;
+    border: 4px solid #e2e8f0;
+    border-top-color: var(--navy-deep);
+    border-radius: 50%;
+    animation: giroSpinner 0.85s linear infinite;
+}
+
+@keyframes giroSpinner {
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================================================
+   PC (> 1200px)
+   ===================================================================== */
+@media (min-width: 1201px) {
+    #dashboard-layout:not(.modo-cuadrante) {
+        display: none !important;
+        pointer-events: none !important;
+    }
+
+    #dashboard-layout.modo-cuadrante .cuadrante {
+        pointer-events: auto;
+    }
+
+    #mobile-navigation {
+        display: none !important;
+    }
+}
+
+/* =====================================================================
+   TABLET Y CELULAR (<= 1200px) · DISEÑO LIMPIO Y MAPA AMPLIO
+   ===================================================================== */
+@media (max-width: 1200px) {
+    body.mobile-dashboard {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-canvas);
+        overflow-x: hidden;
+    }
+
+    body.mobile-dashboard #mapa-wrapper,
+    body.mobile-dashboard #panel-totales-municipio,
+    body.mobile-dashboard #dashboard-layout,
+    body.mobile-dashboard #cuadrante-superior-derecho,
+    body.mobile-dashboard #cuadrante-inferior-izquierdo,
+    body.mobile-dashboard #cuadrante-superior-izquierdo {
+        display: none !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="mapa"] #mapa-wrapper,
+    body.mobile-dashboard[data-mobile-tab="mapa"] #mapa-wrapper.modo-cuadrante {
+        display: block !important;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: calc(100dvh - 114px - env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 540px !important;
+        z-index: 10 !important;
+    }
+
+    body.mobile-dashboard #buscador-contenedor {
+        top: 8px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: min(560px, calc(100% - 16px)) !important;
+        padding: 4px 6px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        z-index: 2600 !important;
+    }
+
+    body.mobile-dashboard #input-buscador {
+        flex: 1 1 auto !important;
+        min-width: 100px !important;
+        font-size: 13px !important;
+        padding: 6px 8px !important;
+    }
+
+    body.mobile-dashboard .sugerencias-lista {
+        left: -6px !important;
+        right: -76px !important;
+        z-index: 3000 !important;
+    }
+
+    body.mobile-dashboard #btn-buscar,
+    body.mobile-dashboard #btn-volver-municipio,
+    body.mobile-dashboard #btn-restaurar-mapa {
+        padding: 7px 11px !important;
+        font-size: 11px !important;
+        min-height: 34px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* En tablet los botones de carga van a los extremos izquierdo y derecho dejando el centro libre */
+    body.mobile-dashboard #botones-globales-flotantes {
+        top: 56px !important;
+        left: 12px !important;
+        right: 12px !important;
+        transform: none !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: auto !important;
+        gap: 12px !important;
+        pointer-events: none;
+        z-index: 1200 !important;
+    }
+
+    body.mobile-dashboard #botones-globales-flotantes button {
+        flex: 0 0 auto !important;
+        pointer-events: auto;
+        height: auto !important;
+        min-height: 34px !important;
+        max-height: 38px !important;
+        padding: 7px 12px !important;
+        font-size: 11px !important;
+        border-radius: 9px !important;
+        line-height: 1.2 !important;
+        box-shadow: 0 4px 14px rgba(11, 25, 44, 0.16) !important;
+    }
+
+    body.mobile-dashboard .leaflet-top {
+        top: 100px !important;
+    }
+
+    body.mobile-dashboard #leyenda-mapa {
+        bottom: 12px !important;
+        left: 10px !important;
+        right: auto !important;
+        width: min(250px, calc(100% - 20px)) !important;
+        max-width: 250px !important;
+        padding: 0 !important;
+    }
+
+    body.mobile-dashboard #legend-toggle {
+        display: block !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="global"] #panel-totales-municipio {
+        display: flex !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 860px;
+        margin: 12px auto;
+        height: auto !important;
+        min-height: calc(100dvh - 154px);
+        border-radius: 16px;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--shadow-card);
+    }
+
+    body.mobile-dashboard[data-mobile-tab="global"] .grafica-card-sidebar {
+        height: 300px !important;
+        min-height: 300px !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="detalle"] #dashboard-layout {
+        display: flex !important;
+        flex-direction: column;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: 920px;
+        margin: 0 auto;
+        height: auto !important;
+        padding: 12px !important;
+        gap: 14px;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="detalle"] #cuadrante-superior-derecho,
+    body.mobile-dashboard[data-mobile-tab="detalle"] #cuadrante-inferior-izquierdo {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        min-height: 430px;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="escucha"] #dashboard-layout {
+        display: flex !important;
+        flex-direction: column;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: 920px;
+        margin: 0 auto;
+        height: auto !important;
+        padding: 12px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="escucha"] #cuadrante-superior-izquierdo {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        min-height: calc(100dvh - 160px) !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="escucha"] .escucha-principal-chart-wrap {
+        min-height: calc(100dvh - 260px) !important;
+    }
+
+    .carrusel-modal-wrapper {
+        height: 360px;
+        gap: 8px;
+    }
+
+    .btn-carrusel-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+}
+
+/* =====================================================================
+   CELULAR (<= 640px)
+   ===================================================================== */
+@media (max-width: 640px) {
+    body.mobile-dashboard #buscador-contenedor {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    body.mobile-dashboard .sugerencias-lista {
+        left: 0 !important;
+        right: 0 !important;
+        min-width: 100% !important;
+    }
+
+    body.mobile-dashboard #botones-globales-flotantes {
+        top: 100px !important;
+        left: 8px !important;
+        right: 8px !important;
+        gap: 8px !important;
+    }
+
+    body.mobile-dashboard #botones-globales-flotantes button {
+        flex: 1 1 0 !important;
+        font-size: 10px !important;
+        padding: 7px 8px !important;
+    }
+
+    body.mobile-dashboard .leaflet-top {
+        top: 146px !important;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-acciones-grupo {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .carrusel-slide {
+        padding: 12px;
+    }
+
+    .carrusel-slide-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .carrusel-slide-title {
+        font-size: 13px;
+    }
+
+    .grid-captura-3col {
+        grid-template-columns: 1fr !important;
+    }
+
+    .col-span-2,
+    .col-span-3 {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================================================
+   JERARQUÍA VISUAL: GRÁFICAS PROTAGONISTAS A PRIMERA VISTA
+   ===================================================================== */
+.grafica-protagonista-sidebar {
+    min-height: 255px !important;
+    height: 265px !important;
+    margin-bottom: 10px !important;
+}
+
+.grafica-protagonista-detalle {
+    flex: 1 1 240px !important;
+    min-height: 230px !important;
+    margin-bottom: 10px !important;
+}
+
+#local-dynamic-content .ganador-row {
+    margin-bottom: 8px;
+}
+
+#local-dynamic-content .stats-header {
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+#panel-totales-municipio .global-ganador {
+    margin-bottom: 8px;
+}
+
+#panel-totales-municipio .global-stats-grid {
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+#cuadrante-inferior-izquierdo .vista-lista-scroll {
+    max-height: 215px;
+    overflow-y: auto;
+}
+
+@media (max-width: 1200px) {
+    body.mobile-dashboard[data-mobile-tab="global"] .grafica-protagonista-sidebar {
+        height: 330px !important;
+        min-height: 330px !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="detalle"] #cuadrante-superior-derecho {
+        order: 1 !important;
+        min-height: 440px !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="detalle"] .grafica-protagonista-detalle {
+        min-height: 255px !important;
+        height: 265px !important;
+    }
+
+    body.mobile-dashboard[data-mobile-tab="detalle"] #cuadrante-inferior-izquierdo {
+        order: 2 !important;
+        min-height: auto !important;
+    }
+}

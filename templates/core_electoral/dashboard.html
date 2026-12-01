@@ -1,0 +1,493 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Plataforma Electoral · Estado de México (Gubernatura 2023)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{% static 'css/City-E-paleta-responsive.css' %}?v=10.0">
+    <link rel="stylesheet" href="{% static 'css/edomex_componentes.css' %}?v=10.0">
+</head>
+<body>
+
+    <!-- Barra superior móvil/tablet -->
+    <header class="mobile-appbar" aria-label="Encabezado móvil">
+        <div>
+            <strong>Estado de México</strong>
+            <span>Gubernatura 2023 · 125 Municipios</span>
+        </div>
+        <a href="{% url 'logout' %}" class="mobile-logout">Salir</a>
+    </header>
+
+    <!-- Panel lateral izquierdo · GRÁFICA PROTAGONISTA PRIMERO -->
+    <aside id="panel-totales-municipio" aria-label="Resumen global de Gubernatura 2023">
+        <div class="sidebar-brand">
+            <span class="marca-dot"></span>
+            <div>
+                <span class="brand-eyebrow">Gubernatura 2023 · EdoMéx</span>
+                <h1 class="sidebar-titulo">Estado de México</h1>
+                <p class="sidebar-subtitulo">Resultados Globales (125 Municipios)</p>
+            </div>
+        </div>
+
+        <div class="sidebar-acciones-row">
+            <button type="button" id="btn-sidebar-escucha" class="btn-sidebar-sec">Escucha 7 Candidatos</button>
+            <button type="button" id="btn-toggle-proyeccion-global" class="btn-proyeccion">Ver proyección</button>
+        </div>
+
+        <div class="vista-switch-row" role="group" aria-label="Modo de lectura global">
+            <button type="button" id="btn-modo-desglosado-global" class="btn-vista-modo activo">Desglosado</button>
+            <button type="button" id="btn-modo-coaliciones-global" class="btn-vista-modo">Por coaliciones</button>
+        </div>
+
+        <!-- 1. Gráfica principal protagonista a primera vista -->
+        <div class="grafica-card-sidebar grafica-protagonista-sidebar">
+            <canvas id="grafica-global"></canvas>
+        </div>
+
+        <!-- Nota informativa de coherencia visual y de bloques -->
+        <div id="nota-coherencia-global" class="nota-coherencia-box">
+            <strong>Vista desglosada:</strong> muestra la votación individual de cada recuadro. Al cambiar a <b>Por coaliciones</b>, se suman los aliados sin separar <em>PVEM-PT-MORENA</em> y el mapa adopta el color del partido con más votos dentro de la coalición ganadora.
+        </div>
+
+        <!-- 2. Ganador y meta -->
+        <div id="g-stat-ganador" class="global-ganador">
+            <span>Cargando resultados...</span>
+        </div>
+
+        <div id="g-stat-meta-container" class="meta-box oculto-inicio">
+            Meta segura (50% + 1): <b id="g-stat-meta">0</b> votos
+        </div>
+
+        <!-- 3. Indicadores clave compactos -->
+        <div class="global-stats-grid">
+            <div class="global-stat-item">
+                <span>Casillas</span>
+                <b id="g-stat-casillas">-</b>
+            </div>
+            <div class="global-stat-item">
+                <span>L. Nominal</span>
+                <b id="g-stat-nominal">-</b>
+            </div>
+            <div class="global-stat-item">
+                <span>Votos Válidos</span>
+                <b id="g-stat-votos">-</b>
+            </div>
+            <div class="global-stat-item">
+                <span>Participación</span>
+                <b id="g-stat-participacion">-</b>
+                <div class="barra-progreso">
+                    <div id="barra-participacion-global" class="barra-progreso-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="btn-abrir-encuestas" class="btn-encuestas-sidebar">
+            Gestión de encuestas
+        </button>
+
+        <footer class="sidebar-footer">
+            <span class="logo-legal">Gubernatura 2023 · Estado de México</span>
+            <span class="logo-estado">125 Municipios Activos</span>
+        </footer>
+    </aside>
+
+    <!-- Contenedor del mapa principal -->
+    <main id="mapa-wrapper" aria-label="Mapa electoral interactivo">
+        <div id="mapa-edomex" class="mapa-canvas-edomex"></div>
+
+        <!-- Buscador inteligente con autocompletado y controles de navegación -->
+        <div id="buscador-contenedor">
+            <div class="buscador-input-wrap">
+                <input type="text" id="input-buscador" placeholder="Buscar municipio o sección..." autocomplete="off">
+                <ul id="sugerencias-buscador" class="sugerencias-lista oculto-inicio" role="listbox" aria-label="Coincidencias de búsqueda"></ul>
+            </div>
+            <button type="button" id="btn-buscar">Buscar</button>
+            <button type="button" id="btn-volver-municipio" class="oculto-inicio">Volver a resumen</button>
+            <button type="button" id="btn-restaurar-mapa" class="oculto-inicio">Volver al EdoMéx</button>
+        </div>
+
+        <!-- Botones flotantes de carga masiva -->
+        <div id="botones-globales-flotantes">
+            <button type="button" id="btn-trigger-promovidos" class="btn-proyeccion">
+                Cargar Padrón Global (Excel)
+            </button>
+            <input type="file" id="file-promovidos-global" class="input-file-oculto" accept=".xlsx,.xls,.csv">
+
+            <button type="button" id="btn-trigger-escucha" class="btn-proyeccion">
+                Cargar Escucha Social (7 Excel)
+            </button>
+            <input type="file" id="file-escucha-global" class="input-file-oculto" accept=".xlsx,.xls" multiple>
+        </div>
+
+        <!-- Leyenda interactiva de intensidad de voto -->
+        <div id="leyenda-mapa" aria-label="Filtro de intensidad de voto">
+            <button type="button" id="legend-toggle" aria-expanded="true">Intensidad de voto</button>
+            <div id="legend-body">
+                <div class="leyenda-header-row">
+                    <h4 class="leyenda-titulo-texto">Intensidad de voto</h4>
+                    <button type="button" id="btn-limpiar-filtro-mapa" class="btn-link-limpiar oculto-inicio">Limpiar</button>
+                </div>
+                <div class="leyenda-item" data-opacidad="0.95">
+                    <span class="color-box intensidad-muy-alta"></span>
+                    <span>75% a 100% (Muy alta)</span>
+                </div>
+                <div class="leyenda-item" data-opacidad="0.75">
+                    <span class="color-box intensidad-alta"></span>
+                    <span>50% a 75% (Alta)</span>
+                </div>
+                <div class="leyenda-item" data-opacidad="0.55">
+                    <span class="color-box intensidad-media"></span>
+                    <span>25% a 50% (Media)</span>
+                </div>
+                <div class="leyenda-item" data-opacidad="0.35">
+                    <span class="color-box intensidad-baja"></span>
+                    <span>10% a 25% (Baja)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insignia de usuario -->
+        <div id="badge-bienvenida" class="badge-admin-corner">
+            <span class="punto-online"></span>
+            <span>Bienvenido, <b>{{ request.user.username|default:"administrador" }}</b></span>
+            <a href="{% url 'logout' %}" class="link-salir">Salir</a>
+        </div>
+    </main>
+
+    <!-- Layout de cuadrantes (Nivel 2: Resumen Municipal / Nivel 4: Detalle Seccional) -->
+    <div id="dashboard-layout">
+
+        <!-- Superior derecho · RESULTADOS GUBERNATURA 2023 (GRÁFICA PROTAGONISTA PRIMERO) -->
+        <section id="cuadrante-superior-derecho" class="cuadrante" aria-label="Resultados de Gubernatura 2023">
+            <div class="panel-header">
+                <h2>
+                    <span id="ui-nivel-titulo">Gubernatura 2023 ·</span>
+                    <span id="ui-territorio-id" class="acento">-</span>
+                </h2>
+                <div class="header-acciones-grupo">
+                    <div class="vista-switch-row compacta" role="group" aria-label="Modo de lectura territorial">
+                        <button type="button" id="btn-modo-desglosado-local" class="btn-vista-modo activo">Desglosado</button>
+                        <button type="button" id="btn-modo-coaliciones-local" class="btn-vista-modo">Por coaliciones</button>
+                    </div>
+                    <button type="button" id="btn-ver-mas-detalles" class="btn-ver-detalles oculto-inicio">
+                        Ver más detalles
+                    </button>
+                    <button type="button" id="btn-toggle-proyeccion" class="btn-proyeccion oculto-inicio">
+                        Ver proyección
+                    </button>
+                </div>
+            </div>
+
+            <div id="local-dynamic-content" class="panel-body">
+                <!-- 1. Gráfica protagonista a primera vista -->
+                <div class="grafica-principal-wrap grafica-protagonista-detalle">
+                    <canvas id="grafica-principal"></canvas>
+                </div>
+
+                <!-- Nota informativa de coherencia territorial -->
+                <div id="nota-coherencia-local" class="nota-coherencia-box">
+                    <strong>Lectura territorial:</strong> en <b>Desglosado</b> ves cada partido por separado; en <b>Por coaliciones</b> se suman los votos aliados y el color del territorio refleja al partido con mayor votación dentro de la coalición ganadora.
+                </div>
+
+                <!-- 2. Ganador y meta -->
+                <div class="ganador-row">
+                    <div id="stat-ganador" class="ganador-highlight">
+                        <span>Selecciona un territorio</span>
+                    </div>
+                    <div id="stat-meta-container" class="meta-pill-local oculto-inicio">
+                        Meta segura (50% + 1): <b id="stat-meta">0</b> votos
+                    </div>
+                </div>
+
+                <!-- 3. Datos complementarios compactos -->
+                <div class="stats-header">
+                    <div class="stat-cell">
+                        <span class="lbl">Casillas</span>
+                        <b id="stat-casillas">-</b>
+                    </div>
+                    <div class="stat-cell">
+                        <span class="lbl">Lista Nominal</span>
+                        <b id="stat-nominal">-</b>
+                    </div>
+                    <div class="stat-cell">
+                        <span class="lbl">Votos Válidos</span>
+                        <b id="stat-votos">-</b>
+                    </div>
+                    <div class="stat-cell">
+                        <span class="lbl">Participación</span>
+                        <b id="stat-participacion">-</b>
+                        <div class="barra-progreso">
+                            <div id="barra-participacion-local" class="barra-progreso-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Superior izquierdo · ESCUCHA SOCIAL GLOBAL (7 CANDIDATOS) -->
+        <section id="cuadrante-superior-izquierdo" class="cuadrante" aria-label="Escucha social global">
+            <div class="panel-header">
+                <h2>Escucha Social <span class="acento">(Positivo vs. Negativo)</span></h2>
+                <button type="button" id="btn-abrir-carrusel-escucha" class="btn-hallazgos">
+                    Ver más
+                </button>
+            </div>
+
+            <div class="panel-body">
+                <div id="escucha-vacio" class="estado-vacio">
+                    <span>Sin reportes cargados. Sube los 7 archivos Excel desde el mapa estatal para activar el análisis comparativo.</span>
+                </div>
+
+                <div id="escucha-contenido" class="oculto-inicio escucha-contenido-wrap">
+                    <div class="escucha-principal-chart-wrap">
+                        <canvas id="grafica-escucha-principal"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inferior izquierdo · PADRÓN DE PROMOVIDOS (VISTA COMPACTA MÁX. 5 REGISTROS) -->
+        <section id="cuadrante-inferior-izquierdo" class="cuadrante" aria-label="Promovidos territoriales">
+            <div class="panel-header">
+                <h2>Promovidos <span id="label-seccion-promovidos" class="acento">Estatal</span></h2>
+                <div class="header-acciones-grupo">
+                    <span class="pill-contador"><b id="contador-promovidos-mini">0</b></span>
+                    <button type="button" id="btn-abrir-captura-rapida" class="btn-mini-accion">+ Capturar</button>
+                    <button type="button" id="btn-vista-completa" class="btn-mini-accion">Ver todos</button>
+                    <button type="button" id="btn-limpiar-promovidos-mini" class="btn-mini-peligro">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="tabs-container">
+                <button type="button" id="tab-prom-mini-lista" class="tab-btn activo">Muestra reciente</button>
+                <button type="button" id="tab-prom-mini-excel" class="tab-btn">Importar Excel</button>
+            </div>
+
+            <div class="panel-body">
+                <div id="vista-promovidos-lista" class="vista-lista-scroll">
+                    <table class="tabla-promovidos">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Ubicación</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-promovidos-body"></tbody>
+                    </table>
+                </div>
+
+                <div id="vista-promovidos-excel" class="drop-zone-excel oculto-inicio">
+                    <strong>Haz clic aquí para subir Excel de Promovidos</strong>
+                    <span>Formatos permitidos: .xlsx, .xls, .csv</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navegación inferior para celular y tablet -->
+    <nav id="mobile-navigation" aria-label="Navegación móvil">
+        <button type="button" data-target="mapa" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+            <span>Mapa</span>
+        </button>
+        <button type="button" data-target="global" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"></rect><rect x="10" y="7" width="4" height="14"></rect><rect x="17" y="3" width="4" height="18"></rect></svg>
+            <span>EdoMéx</span>
+        </button>
+        <button type="button" data-target="detalle" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path></svg>
+            <span>Detalle</span>
+        </button>
+        <button type="button" data-target="escucha" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Escucha 7</span>
+        </button>
+    </nav>
+
+    <!-- MODAL POP-UP CARRUSEL DESLIZABLE: ESCUCHA SOCIAL 7 CANDIDATOS -->
+    <div id="modal-carrusel-escucha" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Carrusel de escucha social">
+        <div class="modal-content modal-carrusel-content">
+            <button type="button" id="close-modal-carrusel" class="btn-cerrar-modal" aria-label="Cerrar">&times;</button>
+            <h3 class="modal-titulo">Escucha Social · Comparativa 7 Candidatos</h3>
+
+            <div id="carrusel-vacio-modal" class="estado-vacio oculto-inicio">
+                <span>Sube los 7 archivos Excel de escucha social para visualizar el carrusel comparativo.</span>
+            </div>
+
+            <div id="carrusel-contenedor-activo">
+                <div class="carrusel-modal-wrapper">
+                    <button type="button" id="btn-carrusel-prev" class="btn-carrusel-nav" aria-label="Gráfica anterior">&#10094;</button>
+                    <div id="carrusel-viewport" class="carrusel-viewport">
+                        <div id="carrusel-track" class="carrusel-track"></div>
+                    </div>
+                    <button type="button" id="btn-carrusel-next" class="btn-carrusel-nav" aria-label="Gráfica siguiente">&#10095;</button>
+                </div>
+                <div id="carrusel-dots" class="carrusel-dots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DIRECTORIO Y CAPTURA DE PROMOVIDOS -->
+    <div id="modal-promovidos" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Directorio de promovidos">
+        <div class="modal-content modal-grande">
+            <button type="button" id="close-modal" class="btn-cerrar-modal" aria-label="Cerrar">&times;</button>
+            <h3 class="modal-titulo">Padrón de Promovidos <span id="modal-label-seccion" class="acento">(Estatal)</span></h3>
+
+            <div class="tabs-container">
+                <button type="button" id="tab-modal-prom-lista" class="tab-btn activo" data-tab-prom="lista">Directorio</button>
+                <button type="button" id="tab-modal-prom-capturar" class="tab-btn" data-tab-prom="capturar">Capturar Nuevo</button>
+                <button type="button" id="tab-modal-prom-excel" class="tab-btn" data-tab-prom="excel">Importar Excel</button>
+            </div>
+
+            <div id="vista-modal-prom-lista">
+                <div class="modal-acciones-barra">
+                    <button type="button" id="btn-reiniciar-promovidos" class="btn-mini-peligro">Vaciar padrón</button>
+                </div>
+                <div class="modal-tabla-scroll">
+                    <table class="tabla-promovidos">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Municipio</th>
+                                <th>Sección</th>
+                                <th>Medio</th>
+                                <th>Fecha</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-tabla-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="vista-modal-prom-capturar" class="oculto-inicio">
+                <form id="form-nuevo-promovido" class="grid-captura-3col">
+                    <input type="text" id="prom-nombre" placeholder="Nombre completo *" required>
+                    <input type="text" id="prom-telefono" placeholder="Teléfono móvil">
+                    <input type="text" id="prom-municipio" placeholder="Clave o nombre municipio">
+                    <input type="text" id="prom-seccion" placeholder="Sección electoral">
+                    <input type="email" id="prom-correo" placeholder="Correo electrónico">
+                    <input type="text" id="prom-red" placeholder="Red social">
+                    <input type="text" id="prom-distrito" placeholder="Distrito / Zona">
+                    <select id="prom-confirma">
+                        <option value="Sí">Confirma apoyo: Sí</option>
+                        <option value="Pendiente">Confirma apoyo: Pendiente</option>
+                        <option value="No">Confirma apoyo: No</option>
+                    </select>
+                    <input type="text" id="prom-medio" placeholder="Medio de contacto">
+                    <input type="text" id="prom-responsable" placeholder="Responsable de captura">
+                    <input type="text" id="prom-direccion" placeholder="Dirección completa" class="col-span-2">
+                    <div class="form-botones-row col-span-3">
+                        <button type="button" id="btn-ver-directorio-prom" class="btn-sidebar-sec">Ver directorio</button>
+                        <button type="submit" class="btn-proyeccion">Guardar promovido</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="vista-modal-prom-excel" class="oculto-inicio">
+                <div id="drop-zone-modal-prom" class="drop-zone-excel">
+                    <strong>Haz clic para seleccionar tu archivo Excel de promovidos</strong>
+                    <span>Se asignará automáticamente al territorio activo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: GESTIÓN DE ENCUESTAS -->
+    <div id="modal-encuestas" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Gestión de encuestas">
+        <div class="modal-content modal-grande">
+            <button type="button" id="close-modal-encuestas" class="btn-cerrar-modal" aria-label="Cerrar">&times;</button>
+            <h3 class="modal-titulo">Gestión de Encuestas <span id="modal-encuestas-alcance" class="acento">(Estatal)</span></h3>
+
+            <div class="tabs-container">
+                <button type="button" id="tab-modal-promedio" class="tab-btn activo" data-tab-enc="promedio">Promedio</button>
+                <button type="button" id="tab-modal-historial" class="tab-btn" data-tab-enc="historial">Historial</button>
+                <button type="button" id="tab-modal-agregar" class="tab-btn" data-tab-enc="agregar">Registrar Encuesta</button>
+            </div>
+
+            <div id="vista-modal-promedio">
+                <div id="promedio-vacio" class="estado-vacio oculto-inicio">
+                    <span>No hay encuestas registradas para calcular el promedio.</span>
+                </div>
+                <div class="grafica-modal">
+                    <canvas id="grafica-encuestas"></canvas>
+                </div>
+            </div>
+
+            <div id="vista-modal-historial" class="oculto-inicio vista-historial-col">
+                <div class="modal-acciones-barra">
+                    <button type="button" id="btn-reiniciar-encuestas" class="btn-mini-peligro">Eliminar todas</button>
+                </div>
+                <div class="modal-tabla-scroll">
+                    <table class="tabla-promovidos">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Casa</th>
+                                <th>PAN</th>
+                                <th>PRI</th>
+                                <th>PRD</th>
+                                <th>PVEM</th>
+                                <th>PT</th>
+                                <th>MC</th>
+                                <th>MORENA</th>
+                                <th>NAEM</th>
+                                <th>Ind.</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-historial-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="vista-modal-agregar" class="oculto-inicio">
+                <form id="form-encuesta" class="form-encuesta-grid">
+                    <input type="hidden" id="enc-id">
+                    <input type="text" id="enc-casa" placeholder="Casa encuestadora *" required>
+                    <input type="number" step="0.1" id="enc-pan" placeholder="PAN (%)" value="0">
+                    <input type="number" step="0.1" id="enc-pri" placeholder="PRI (%)" value="0">
+                    <input type="number" step="0.1" id="enc-prd" placeholder="PRD (%)" value="0">
+                    <input type="number" step="0.1" id="enc-pvem" placeholder="PVEM (%)" value="0">
+                    <input type="number" step="0.1" id="enc-pt" placeholder="PT (%)" value="0">
+                    <input type="number" step="0.1" id="enc-mc" placeholder="MC (%)" value="0">
+                    <input type="number" step="0.1" id="enc-morena" placeholder="MORENA (%)" value="0">
+                    <input type="number" step="0.1" id="enc-naem" placeholder="NAEM (%)" value="0">
+                    <input type="number" step="0.1" id="enc-indecisos" placeholder="Indecisos (%)" value="0">
+                </form>
+
+                <div class="encuesta-footer-row">
+                    <span id="total-encuesta" class="total-encuesta-pill total-encuesta-invalido">Total: 0.0%</span>
+                    <div class="form-botones-row">
+                        <button type="button" id="btn-cancelar-edicion" class="btn-sidebar-sec oculto-inicio">Cancelar edición</button>
+                        <button type="button" id="btn-guardar-encuesta" class="btn-proyeccion">Guardar encuesta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast y Pantalla de carga -->
+    <div id="toast-notificacion" class="toast-exito" role="status" aria-live="polite"></div>
+
+    <div id="loading-overlay" class="pantalla-carga" aria-live="assertive">
+        <div class="spinner-edomex"></div>
+        <h3>Procesando información territorial...</h3>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="{% static 'js/institucional.js' %}?v=10.0"></script>
+    <script src="{% static 'js/dashboard.js' %}?v=railway-1"></script>
+</body>
+</html>

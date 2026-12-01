@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Acceso · Plataforma Electoral Estado de México</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/edomex_componentes.css' %}?v=5.0">
+</head>
+<body class="auth-body">
+
+    <main class="auth-card" aria-label="Inicio de sesión">
+        <div class="auth-header">
+            Plataforma de Inteligencia Electoral · EdoMéx
+        </div>
+
+        <div class="auth-content">
+            <h1 class="auth-titulo">Estado de México</h1>
+            <p class="auth-subtitulo">Centro de Mando · Análisis Municipal y Seccional</p>
+
+            {% if error %}
+                <div class="auth-error" role="alert">{{ error }}</div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="auth-error" role="alert">Usuario o contraseña incorrectos. Verifica tus datos.</div>
+            {% endif %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-error" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" autocomplete="off">
+                {% csrf_token %}
+
+                <div class="auth-field">
+                    <label for="id_usuario">Usuario</label>
+                    <div class="auth-input-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <input type="text" id="id_usuario" name="usuario" placeholder="Ingresa tu usuario" required autofocus>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="id_password">Contraseña</label>
+                    <div class="auth-input-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <input type="password" id="id_password" name="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-btn">Acceder al Centro de Mando</button>
+            </form>
+
+            <div class="auth-footer">
+                <span>125 Municipios</span>
+                <span>Escucha Global</span>
+                <span>Proyección Territorial</span>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
